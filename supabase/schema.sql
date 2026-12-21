@@ -43,6 +43,13 @@ drop policy if exists "members manage items" on public.items;
 create policy "members manage items" on public.items for all to authenticated
   using (public.is_member(household_id)) with check (public.is_member(household_id));
 
+-- Quyền dùng bảng qua Data API cho người đã đăng nhập (RLS ở trên vẫn giới hạn từng dòng).
+-- Cần khi tắt "Grant API access to new tables automatically" lúc tạo project.
+grant usage on schema public to authenticated;
+grant select on public.households, public.household_members to authenticated;
+grant select, insert, update, delete on public.items to authenticated;
+revoke all on public.households, public.household_members, public.items from anon;
+
 -- Tạo gia đình mới và thêm người gọi làm thành viên.
 create or replace function public.create_household() returns public.households
 language plpgsql security definer set search_path = public as $$
