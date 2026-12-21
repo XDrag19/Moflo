@@ -1,5 +1,5 @@
 // Service worker: giữ vỏ ứng dụng để mở được khi không có mạng.
-const VERSION = 'moflo-v1';
+const VERSION = 'moflo-v2';
 const SHELL = ['./', 'index.html', 'app.js', 'config.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js'];
